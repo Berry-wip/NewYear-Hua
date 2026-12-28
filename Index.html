@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un detallito</title>
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div id="progreso">
+  <div class="progreso-texto">
+    <span>✦ UN DETALLITO ESPECIAL ( ˘ ³˘)♥︎</span>
+    <span id="porcentaje">25%</span>
+  </div>
+  <div class="barra">
+    <div id="barra-actual"></div>
+  </div>
+</div>
+
+<div id="estrellas"></div>
+
+<!-- REPRODUCTOR DE AUDIO -->
+<audio id="audio" loop preload="metadata">
+  <source src="light-shower-5mb.m4a" type="audio/mp4">
+  Tu navegador no puede reproducir este archivo de audio.
+</audio>
+
+<!-- REPRODUCTOR INFERIOR -->
+<div id="reproductor-fijo">
+  <div class="mini-vinilo" id="mini-vinilo">✦</div>
+
+  <div class="info-musica">
+    <strong>Light Shower</strong>
+    <span id="estado-musica">Lista para reproducirse ♫</span>
+  </div>
+
+  <button
+    onclick="reproducirPausar()"
+    id="boton-play"
+    aria-label="Reproducir o pausar música">
+    ▶
+  </button>
+</div>
+
+<!-- PÁGINA 1: PORTADA -->
+<section class="pagina activa" id="pagina0">
+
+  <div class="papel">
+
+    <div class="adornos">✦ ❧ ✦</div>
+
+    <p class="etiqueta">UN MENSAJE DE AÑO NUEVO· 2026-2027</p>
+
+    <h1 class="titulo-portada">
+      <span>Feliz</span><br>Año Nuevo
+    </h1>
+
+    <div class="reproductor-portada">
+
+      <div style="flex:1; min-width:0">
+
+        <div class="datos-cancion">
+          <strong id="nombre-cancion">Light Shower</strong>
+          <small id="artista-cancion">Melanie Martinez</small>
+        </div>
+
+        <div class="controles">
+
+          <button
+            onclick="reproducirPausar()"
+            class="play"
+            id="boton-play-portada"
+            aria-label="Reproducir o pausar música">
+            ▶
+          </button>
+
+          <span style="font-size:14px; color:var(--vino)">
+            Pulsa para escuchar ♫
+          </span>
+
+        </div>
+
+      </div>
+
+      <div class="vinilo" id="vinilo">
+        <div class="centro-vinilo">●</div>
+      </div>
+
+    </div>
+
+    <div class="adornos">❧ ✦ ❧</div>
+
+    <div class="zona-sobre">
+
+      <div class="sobre" id="sobre" onclick="abrirSobre()">
+
+        <div class="carta-sobre">
+          Para alguien especial ♡
+        </div>
+
+        <div class="solapa"></div>
+        <div class="cuerpo-sobre"></div>
+        <div class="sello-cera">✦</div>
+
+      </div>
+
+    </div>
+
+    <p id="indicacion" style="font-size:16px">
+      Toca el sello para abrir la carta ˃͈◡˂͈
+    </p>
+
+    <div class="adornos">✦ ❧ ✦</div>
+
+  </div>
+
+  <div class="pie">31 DE DICIEMBRE · 2026</div>
+
+</section>
+
+<!-- PÁGINA 2: CARTA -->
+<section class="pagina" id="pagina1">
+
+  <div class="papel">
+
+    <p class="etiqueta">I · LA CARTA</p>
+
+    <h1>Para una persona especial...</h1>
+
+    <p>
+      Querido Hua:
+      <br><br>
+
+      Primero que nada, quiero desearte un buen y feliz año nuevo. Que te la pases muuuy feliz, y que esa dicha no solo te acompañe ahora sino en toda tu vida.
+      <br><br>
+
+      En rol, te amo, te quiero y aprecio mucho. Me has alegrado los días y tal alegría es indiscriptible. Aunque ya no esté en el team, sin duda volvería para seguir contigo.
+      <br><br>
+
+      Fuera de rol, te aprecio y quiero mucho, espero que te vaya muy bien en tu carrera y en todo. Desde lo más profundo de mi corazón deseo que seas feliz. El haberte conocido en el team fue y sigue siendo algo importante y lindo para mi. Eres una gran persona a la que aprecio.
+      <br><br>
+    </p>
+
+    <h2>Con mucho cariño,</h2>
+    <h1>Lián</h1>
+
+  </div>
+
+  <button class="boton" onclick="siguiente()">Siguiente →</button>
+  <button class="boton secundario" onclick="anterior()">← Volver</button>
+
+</section>
+
+<!-- PÁGINA 3: PEQUEÑOS SECRETOS -->
+<section class="pagina" id="pagina2">
+
+  <div class="papel">
+
+    <p class="etiqueta">II · PEQUEÑOS SECRETOS</p>
+
+    <h1>Unas palabras para ti...</h1>
+
+    <p>
+      Quise buscar frases de libros y canciones especiales.
+      Toca cada sello para ver cuáles son.
+    </p>
+
+    <div class="cuadricula-sellos">
+
+      <button class="sello" onclick="revelar(0)">✦</button>
+      <button class="sello" onclick="revelar(1)">❧</button>
+      <button class="sello" onclick="revelar(2)">♡</button>
+
+    </div>
+
+    <div class="mensaje" id="mensaje0">
+      "Only after having met you did I rediscover that it's such a simple thing to be happy."
+      — Mò Xiāng Tóngxiù, 天官赐福 [Tiān Guān Cì Fú]
+    </div>
+
+    <div class="mensaje" id="mensaje1">
+      "I don't believe in god, but i believe that you're mu savior."
+      — Sailor song (Gigi Perez)
+    </div>
+
+    <div class="mensaje" id="mensaje2">
+      "Hay historias que no necesitan hacer ruido para dejar huella. Basta una mirada, un sentimiento y ese aroma que permanece..."
+      — El aroma a lavanda (Dara Cabushtak)
+    </div>
+
+    <!-- EXTENSIÓN A LA BODA HUALIAN -->
+
+    <div class="separador-boda">
+      ✦ ❧ ✦
+    </div>
+
+    <h2>Un recuerdo especial...</h2>
+
+    <p>
+      Hay momentos que merecen ser recordados, por eso me tomé la tarea de juntar el rol de la boda, espero te guste el detallito.
+    </p>
+
+    <a
+      href="boda-hualian.html"
+      target="_blank"
+      rel="noopener"
+      class="enlace-boda">
+      ✦ Leer la boda ♡ ✦
+    </a>
+
+    <p class="nota-boda">
+      Una pequeña sorpresa te espera...
+    </p>
+
+  </div>
+
+  <button class="boton" onclick="siguiente()">Siguiente →</button>
+  <button class="boton secundario" onclick="anterior()">← Volver</button>
+
+</section>
+
+<!-- PÁGINA 4: DESPEDIDA -->
+<section class="pagina" id="pagina3">
+
+  <div class="papel">
+
+    <p class="etiqueta">III · GRACIAS POR TODO</p>
+
+    <h1>¡Feliz Año Nuevo!</h1>
+
+    <p>
+      Nuevamente, gracias por todo y feliz año nuevo
+      <br><br>
+
+      <img src="URL_DIRECTA_DEL_GIF" alt="Polish Cow">
+
+      <br><br>
+
+      Gracias por formar parte de mi vida.
+    </p>
+
+    <h2>Con todo mi cariño ♡</h2>
+    <h1>Lián</h1>
+
+    <p class="etiqueta"></p>
+
+  </div>
+
+  <button class="boton" onclick="reiniciar()">Volver a leer ↺</button>
+  <button class="boton secundario" onclick="anterior()">← Volver</button>
+
+</section>
+
+</body>
+</html>
